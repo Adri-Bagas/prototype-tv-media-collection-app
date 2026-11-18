@@ -1,0 +1,84 @@
+{
+	"/": [
+		"src/routes/+layout.ts",
+		"src/routes/+layout.ts"
+	],
+	"/apps": [
+		"src/routes/+layout.ts"
+	],
+	"/browser": [
+		"src/routes/+layout.ts"
+	],
+	"/home": [
+		"src/routes/+layout.ts"
+	],
+	"/inputs": [
+		"src/routes/+layout.ts"
+	],
+	"/live": [
+		"src/routes/+layout.ts"
+	],
+	"/live/channels": [
+		"src/routes/+layout.ts"
+	],
+	"/live/epg": [
+		"src/routes/+layout.ts"
+	],
+	"/media/[id]": [
+		"src/routes/+layout.ts"
+	],
+	"/movies": [
+		"src/routes/+layout.ts"
+	],
+	"/music": [
+		"src/routes/+layout.ts"
+	],
+	"/notifications": [
+		"src/routes/+layout.ts"
+	],
+	"/on-now": [
+		"src/routes/+layout.ts"
+	],
+	"/photos": [
+		"src/routes/+layout.ts"
+	],
+	"/playback/[id]": [
+		"src/routes/+layout.ts"
+	],
+	"/playback/[id]/fullscreen": [
+		"src/routes/+layout.ts"
+	],
+	"/plugins": [
+		"src/routes/+layout.ts"
+	],
+	"/profiles/[id]/edit": [
+		"src/routes/+layout.ts"
+	],
+	"/recordings": [
+		"src/routes/+layout.ts"
+	],
+	"/search": [
+		"src/routes/+layout.ts"
+	],
+	"/settings": [
+		"src/routes/+layout.ts"
+	],
+	"/settings/[section]": [
+		"src/routes/+layout.ts"
+	],
+	"/shows": [
+		"src/routes/+layout.ts"
+	],
+	"/shows/[id]": [
+		"src/routes/+layout.ts"
+	],
+	"/sources": [
+		"src/routes/+layout.ts"
+	],
+	"/states": [
+		"src/routes/+layout.ts"
+	],
+	"/stats": [
+		"src/routes/+layout.ts"
+	]
+}

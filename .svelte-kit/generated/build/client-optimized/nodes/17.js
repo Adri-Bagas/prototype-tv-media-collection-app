@@ -1,0 +1,1 @@
+export { default as component } from "../../../../../src/routes/playback/[id]/fullscreen/+page.svelte";
