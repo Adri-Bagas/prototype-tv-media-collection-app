@@ -183,6 +183,7 @@
     "name": "internal",
     "imports": [
       "_server-errors.js",
+      "_uneval.js",
       "_functions.js"
     ]
   },
@@ -231,7 +232,10 @@
   },
   "_server.js": {
     "file": "chunks/server.js",
-    "name": "server"
+    "name": "server",
+    "imports": [
+      "_uneval.js"
+    ]
   },
   "_skip-forward.js": {
     "file": "chunks/skip-forward.js",
@@ -250,6 +254,10 @@
       "_server-errors.js"
     ]
   },
+  "_uneval.js": {
+    "file": "chunks/uneval.js",
+    "name": "uneval"
+  },
   "_user.js": {
     "file": "chunks/user.js",
     "name": "user",
@@ -264,8 +272,8 @@
     "src": "node_modules/@sveltejs/kit/src/runtime/app/server/remote/index.js",
     "isEntry": true,
     "imports": [
-      "_server-errors.js",
       "_internal.js",
+      "_server-errors.js",
       "_functions.js"
     ]
   },
@@ -299,6 +307,7 @@
     "imports": [
       "_functions.js",
       "_internal.js",
+      "_uneval.js",
       "_server-errors.js",
       ".svelte-kit/generated/build/env/config.js",
       "_server.js",

@@ -1,4 +1,4 @@
-import { W as server_api_unavailable } from "./server-errors.js";
+import { G as server_api_unavailable } from "./server-errors.js";
 // node_modules/@sveltejs/kit/src/utils/functions.js
 function noop() {}
 /**

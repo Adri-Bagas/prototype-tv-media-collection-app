@@ -1,14 +1,10 @@
 import { n as noop, r as once } from "./functions.js";
-import { A as ENDPOINT_METHODS, At as has_data_suffix, Bt as assets, C as has_prerendered_path, Ct as relative_pathname, D as throw_devalue_error, Dt as invalid_export_location, E as serialize_uses, Et as invalid_export, Ft as stream_text, I as handle_error_and_jsonify, It as text_encoder, J as normalize_error, Mt as strip_data_suffix, N as PAGE_METHODS, Nt as strip_resolution_suffix, O as with_version_header, Ot as add_data_suffix, P as REROUTED_URL_HEADER, Pt as base64_encode, Q as fetch_cache_url, S as get_node_type, St as normalize_path, T as redirect_response, Tt as find_route, X as TRAILING_SLASH_PARAM, Y as INVALIDATED_PARAM, _ as handle_action_request, a as set_hooks, at as init_transport, b as uneval_action_response, bt as disable_search, ct as uneval, d as get_remote_action, f as get_remote_id, g as handle_action_json_request, h as action_json_redirect, i as read_implementation, it as has_custom_transporters, j as IN_WEBCONTAINER, jt as has_resolution_suffix, k as BODY_DEPENDENT_METHODS, kt as add_resolution_suffix, lt as is_form_content_type, m as handle_remote_form_post, n as hooks, p as handle_remote_call, q as get_status, r as manifest, rt as encoders, u as collect_remote_data, ut as negotiate, v as is_action_json_request, w as method_not_allowed, wt as resolve, xt as make_trackable, y as is_action_request, yt as decode_pathname, zt as app_dir } from "./internal.js";
-import { C as prerender_endpoint_methods, E as prerender_template_nonce, G as set_headers_after_response, K as set_headers_cookie, S as prerender_actions, T as prerender_nonce, X as capture_error, _ as load_fetch_cors, b as load_promise_not_serializable, c as client_address_unsupported, d as cookies_set_after_response, f as csp_report_only_missing_report, g as header_already_set, p as endpoint_invalid_response, u as cookies_serialize_before_route, w as prerender_endpoint_not_prerenderable, x as load_response_header_not_serialized } from "./server-errors.js";
+import { At as with_request_store, B as get_status, Bt as Redirect, C as has_prerendered_path, Ct as invalid_export, D as throw_devalue_error, Dt as record_span, E as serialize_uses, Et as otel, Ft as PAGE_METHODS, G as fetch_cache_url, Gt as has_data_suffix, H as INVALIDATED_PARAM, It as REROUTED_URL_HEADER, Jt as strip_resolution_suffix, Kt as has_resolution_suffix, Mt as ENDPOINT_METHODS, Nt as IN_WEBCONTAINER, O as with_version_header, Q as init_transport, S as get_node_type, St as resolve, T as redirect_response, Tt as merge_tracing, U as TRAILING_SLASH_PARAM, Ut as add_data_suffix, V as normalize_error, Vt as SvelteKitError, Wt as add_resolution_suffix, X as encoders, Xt as stream_text, Yt as base64_encode, Z as has_custom_transporters, Zt as text_encoder, _ as handle_action_request, _t as decode_pathname, a as set_hooks, b as uneval_action_response, bt as normalize_path, d as get_remote_action, dt as stringify, en as app_dir, f as get_remote_id, ft as find_route, g as handle_action_json_request, h as action_json_redirect, ht as text, i as read_implementation, jt as BODY_DEPENDENT_METHODS, k as handle_error_and_jsonify, m as handle_remote_form_post, mt as isRedirect, n as hooks, nt as is_form_content_type, p as handle_remote_call, qt as strip_data_suffix, r as manifest, rt as negotiate, tn as assets, tt as uneval, u as collect_remote_data, v as is_action_json_request, vt as disable_search, w as method_not_allowed, wt as invalid_export_location, xt as relative_pathname, y as is_action_request, yt as make_trackable } from "./internal.js";
+import { t as uneval$1 } from "./uneval.js";
+import { C as prerender_endpoint_methods, E as prerender_template_nonce, K as set_headers_after_response, S as prerender_actions, T as prerender_nonce, Z as capture_error, _ as load_fetch_cors, b as load_promise_not_serializable, c as client_address_unsupported, d as cookies_set_after_response, f as csp_report_only_missing_report, g as header_already_set, p as endpoint_invalid_response, q as set_headers_cookie, u as cookies_serialize_before_route, w as prerender_endpoint_not_prerenderable, x as load_response_header_not_serialized } from "./server-errors.js";
 import { explicit_public_env, rendered_env, set_env } from "../env.js";
 import { a as derived, c as render, g as escape_html$1 } from "./server.js";
 import { t as afterNavigate } from "./navigation.js";
-import { isRedirect, text } from "@sveltejs/kit";
-import { Redirect, SvelteKitError } from "@sveltejs/kit/internal";
-import { merge_tracing, otel, record_span, with_request_store } from "@sveltejs/kit/internal/server";
-import * as devalue from "devalue";
-import { parseCookie, parseSetCookie, stringifySetCookie } from "cookie";
 // .svelte-kit/generated/build/shared/error-template.js
 var error_template_default = ({ status, message }) => "<!doctype html>\n<html lang=\"en\">\n	<head>\n		<meta charset=\"utf-8\" />\n		<title>" + message + "</title>\n\n		<style>\n			body {\n				--bg: white;\n				--fg: #222;\n				--divider: #ccc;\n				background: var(--bg);\n				color: var(--fg);\n				font-family:\n					system-ui,\n					-apple-system,\n					BlinkMacSystemFont,\n					'Segoe UI',\n					Roboto,\n					Oxygen,\n					Ubuntu,\n					Cantarell,\n					'Open Sans',\n					'Helvetica Neue',\n					sans-serif;\n				display: flex;\n				align-items: center;\n				justify-content: center;\n				height: 100vh;\n				margin: 0;\n			}\n\n			.error {\n				display: flex;\n				align-items: center;\n				max-width: 32rem;\n				margin: 0 1rem;\n			}\n\n			.status {\n				font-weight: 200;\n				font-size: 3rem;\n				line-height: 1;\n				position: relative;\n				top: -0.05rem;\n			}\n\n			.message {\n				border-left: 1px solid var(--divider);\n				padding: 0 0 0 1rem;\n				margin: 0 0 0 1rem;\n				min-height: 2.5rem;\n				display: flex;\n				align-items: center;\n			}\n\n			.message h1 {\n				font-weight: 400;\n				font-size: 1em;\n				margin: 0;\n			}\n\n			@media (prefers-color-scheme: dark) {\n				body {\n					--bg: #222;\n					--fg: #ddd;\n					--divider: #666;\n				}\n			}\n		</style>\n	</head>\n	<body>\n		<div class=\"error\">\n			<span class=\"status\">" + status + "</span>\n			<div class=\"message\">\n				<h1>" + message + "</h1>\n			</div>\n		</div>\n	</body>\n</html>\n";
 // .svelte-kit/generated/build/server.js
@@ -253,7 +249,7 @@ function server_data_serializer(event, state) {
 	let promise_id = 1;
 	let max_nodes = -1;
 	const iterator = create_async_iterator();
-	const global = "__sveltekit_1qfwugn";
+	const global = "__sveltekit_f2noop";
 	/** @param {number} index */
 	function get_replacer(index) {
 		/** @param {any} thing */
@@ -273,10 +269,10 @@ function server_data_serializer(event, state) {
 					async ({ data, error }) => {
 						let str;
 						try {
-							str = devalue.uneval(error ? [, error] : [data], replacer);
+							str = uneval$1(error ? [, error] : [data], replacer);
 						} catch (serialization_error) {
 							error = await handle_error_and_jsonify(event, state, capture_error(() => load_promise_not_serializable({ id: event.route.id }, { cause: serialization_error })));
-							str = devalue.uneval([, error], replacer);
+							str = uneval$1([, error], replacer);
 						}
 						return {
 							index,
@@ -288,7 +284,7 @@ function server_data_serializer(event, state) {
 				return `${global}.defer(${id})`;
 			} else for (const key in encoders) {
 				const encoded = encoders[key](thing);
-				if (encoded) return `app.decode('${key}', ${devalue.uneval(encoded, replacer)})`;
+				if (encoded) return `app.decode('${key}', ${uneval$1(encoded, replacer)})`;
 			}
 		};
 	}
@@ -310,7 +306,7 @@ function server_data_serializer(event, state) {
 					uses: serialize_uses(node)
 				};
 				if (node.slash) payload.slash = node.slash;
-				strings[i] = devalue.uneval(payload, get_replacer(i));
+				strings[i] = uneval$1(payload, get_replacer(i));
 			} catch (error) {
 				error.path = error.path.slice(1);
 				throw_devalue_error(event, error);
@@ -358,11 +354,11 @@ function server_data_serializer_json(event, state) {
 				async (value) => {
 					let str;
 					try {
-						str = devalue.stringify(value, reducers);
+						str = stringify(value, reducers);
 					} catch (serialization_error) {
 						const error = await handle_error_and_jsonify(event, state, capture_error(() => load_promise_not_serializable({ id: event.route.id }, { cause: serialization_error })));
 						key = "error";
-						str = devalue.stringify(error, reducers);
+						str = stringify(error, reducers);
 					}
 					return `{"type":"chunk","id":${id},"${key}":${str}}\n`;
 				}
@@ -383,7 +379,7 @@ function server_data_serializer_json(event, state) {
 					strings[i] = JSON.stringify(node);
 					return;
 				}
-				strings[i] = `{"type":"data","data":${devalue.stringify(node.data, reducers)},"uses":${JSON.stringify(serialize_uses(node))}${node.slash ? `,"slash":${JSON.stringify(node.slash)}` : ""}}`;
+				strings[i] = `{"type":"data","data":${stringify(node.data, reducers)},"uses":${JSON.stringify(serialize_uses(node))}${node.slash ? `,"slash":${JSON.stringify(node.slash)}` : ""}}`;
 			} catch (error) {
 				error.path = "data" + error.path;
 				throw_devalue_error(event, error);
@@ -1144,7 +1140,7 @@ function create_server_routing_response(route, params, url, client) {
 	if (route) {
 		const csr_route = generate_route_object(route, url, client);
 		body = `${create_css_import(route, url, client)}export const route = ${csr_route};`;
-		if (params !== null) body += `\nexport const params = ${devalue.uneval(params)}`;
+		if (params !== null) body += `\nexport const params = ${uneval$1(params)}`;
 	}
 	return {
 		response: text(body, { headers }),
@@ -1483,7 +1479,7 @@ async function render_response({ branch, fetched, page_config, status, error = n
 			"crossorigin"
 		]);
 	}
-	const global = "__sveltekit_1qfwugn";
+	const global = "__sveltekit_f2noop";
 	const { data, chunks } = data_serializer.get_data(csp);
 	if (page_config.ssr && page_config.csr) body += `\n\t\t\t${fetched.map((item) => serialize_data(item, resolve_opts.filterSerializedResponseHeaders, !!(state.prerendering || state.prerender_default === true))).join("\n			")}`;
 	if (page_config.csr && client) {
@@ -1507,9 +1503,9 @@ async function render_response({ branch, fetched, page_config, status, error = n
 			}
 		}
 		const blocks = [];
-		const properties = [`base: ${base_expression}`, `version: ${s("1793778419497")}`];
+		const properties = [`base: ${base_expression}`, `version: ${s("1794966132295")}`];
 		if (assets) properties.push(`assets: ${s(assets)}`);
-		if (client.uses_env_dynamic_public) properties.push(`env: ${load_env_eagerly ? "null" : devalue.uneval(rendered_env)}`);
+		if (client.uses_env_dynamic_public) properties.push(`env: ${load_env_eagerly ? "null" : uneval$1(rendered_env)}`);
 		if (chunks) {
 			blocks.push("const deferred = new Map();");
 			properties.push(`defer: (id) => new Promise((fulfil, reject) => {
@@ -1552,7 +1548,7 @@ async function render_response({ branch, fetched, page_config, status, error = n
 				error: "null"
 			};
 			if (form_value) serialized.form = uneval_action_response(form_value, event.route.id);
-			if (error) serialized.error = devalue.uneval(error);
+			if (error) serialized.error = uneval$1(error);
 			const hydrate = [
 				`node_ids: [${branch.map(({ node }) => node.index).join(", ")}]`,
 				`data: ${data}`,
@@ -1563,7 +1559,7 @@ async function render_response({ branch, fetched, page_config, status, error = n
 			if (client.routes) {
 				if (route) {
 					const stringified = generate_route_object(route, event.url, client).replaceAll("\n", "\n							");
-					hydrate.push(`params: ${devalue.uneval(event.params)}`, `server_route: ${stringified}`);
+					hydrate.push(`params: ${uneval$1(event.params)}`, `server_route: ${stringified}`);
 				}
 			}
 			const indent = "	".repeat(load_env_eagerly ? 7 : 6);
@@ -2326,6 +2322,278 @@ function redirect_json_response(redirect) {
 		location: redirect.location
 	});
 }
+// node_modules/cookie/dist/index.js
+/**
+* RegExp to match cookie-name in RFC 6265 sec 4.1.1
+* This refers out to the obsoleted definition of token in RFC 2616 sec 2.2
+* which has been replaced by the token definition in RFC 7230 appendix B.
+*
+* cookie-name       = token
+* token             = 1*tchar
+* tchar             = "!" / "#" / "$" / "%" / "&" / "'" /
+*                     "*" / "+" / "-" / "." / "^" / "_" /
+*                     "`" / "|" / "~" / DIGIT / ALPHA
+*
+* Note: Allowing more characters - https://github.com/jshttp/cookie/issues/191
+* Allow same range as cookie value, except `=`, which delimits end of name.
+*/
+var cookieNameRegExp = /^[\u0021-\u003A\u003C\u003E-\u007E]+$/;
+/**
+* RegExp to match cookie-value in RFC 6265 sec 4.1.1
+*
+* cookie-value      = *cookie-octet / ( DQUOTE *cookie-octet DQUOTE )
+* cookie-octet      = %x21 / %x23-2B / %x2D-3A / %x3C-5B / %x5D-7E
+*                     ; US-ASCII characters excluding CTLs,
+*                     ; whitespace DQUOTE, comma, semicolon,
+*                     ; and backslash
+*
+* Allowing more characters: https://github.com/jshttp/cookie/issues/191
+* Comma, backslash, and DQUOTE are not part of the parsing algorithm.
+*/
+var cookieValueRegExp = /^[\u0021-\u003A\u003C-\u007E]*$/;
+/**
+* RegExp to match domain-value in RFC 6265 sec 4.1.1
+*
+* domain-value      = <subdomain>
+*                     ; defined in [RFC1034], Section 3.5, as
+*                     ; enhanced by [RFC1123], Section 2.1
+* <subdomain>       = <label> | <subdomain> "." <label>
+* <label>           = <let-dig> [ [ <ldh-str> ] <let-dig> ]
+*                     Labels must be 63 characters or less.
+*                     'let-dig' not 'letter' in the first char, per RFC1123
+* <ldh-str>         = <let-dig-hyp> | <let-dig-hyp> <ldh-str>
+* <let-dig-hyp>     = <let-dig> | "-"
+* <let-dig>         = <letter> | <digit>
+* <letter>          = any one of the 52 alphabetic characters A through Z in
+*                     upper case and a through z in lower case
+* <digit>           = any one of the ten digits 0 through 9
+*
+* Keep support for leading dot: https://github.com/jshttp/cookie/issues/173
+*
+* > (Note that a leading %x2E ("."), if present, is ignored even though that
+* character is not permitted, but a trailing %x2E ("."), if present, will
+* cause the user agent to ignore the attribute.)
+*/
+var domainValueRegExp = /^([.]?[a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?)([.][a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?)*$/i;
+/**
+* RegExp to match path-value in RFC 6265 sec 4.1.1
+*
+* path-value        = <any CHAR except CTLs or ";">
+* CHAR              = %x01-7F
+*                     ; defined in RFC 5234 appendix B.1
+*/
+var pathValueRegExp = /^[\u0020-\u003A\u003D-\u007E]*$/;
+/**
+* RegExp to match max-age-value in RFC 6265 sec 5.6.2
+*/
+var maxAgeRegExp = /^-?\d+$/;
+/**
+* RegExp to match RFC 6265 cookie-octet values (without % to preserve roundtrip) that need no URL encoding.
+*/
+var cookieOctetRegExp = /^[!#$&'()*+\-.\/0-9:<=>?@A-Z[\]\^_`a-z{|}~]*$/;
+var NullObject = /* @__PURE__ */ (() => {
+	const C = function() {};
+	C.prototype = Object.create(null);
+	return C;
+})();
+/**
+* Parse a `Cookie` header.
+*
+* Parse the given cookie header string into an object
+* The object has the various cookies as keys(names) => values
+*/
+function parseCookie(str, options) {
+	const obj = new NullObject();
+	const len = str.length;
+	if (len < 2) return obj;
+	const dec = options?.decode || decode;
+	let index = 0;
+	do {
+		const eqIdx = eqIndex(str, index, len);
+		if (eqIdx === len) break;
+		const endIdx = endIndex(str, index, len);
+		if (eqIdx > endIdx) {
+			index = str.lastIndexOf(";", eqIdx - 1) + 1;
+			continue;
+		}
+		const key = valueSlice(str, index, eqIdx);
+		if (obj[key] === void 0) obj[key] = dec(valueSlice(str, eqIdx + 1, endIdx));
+		index = endIdx + 1;
+	} while (index < len);
+	return obj;
+}
+/**
+* Serialize data into a cookie header.
+*
+* Serialize a name value pair into a cookie string suitable for
+* http headers. An optional options object specifies cookie parameters.
+*
+* stringifySetCookie({ name: 'foo', value: 'bar', httpOnly: true })
+*   => "foo=bar; HttpOnly"
+*/
+function stringifySetCookie(cookie, options) {
+	const enc = options?.encode || defaultEncode;
+	if (!cookieNameRegExp.test(cookie.name)) throw new TypeError(`argument name is invalid: ${cookie.name}`);
+	const value = cookie.value == null ? "" : enc(cookie.value);
+	if (!cookieValueRegExp.test(value)) throw new TypeError(`argument val is invalid: ${cookie.value}`);
+	let str = cookie.name + "=" + value;
+	if (cookie.maxAge !== void 0) {
+		if (!Number.isInteger(cookie.maxAge)) throw new TypeError(`option maxAge is invalid: ${cookie.maxAge}`);
+		str += "; Max-Age=" + cookie.maxAge;
+	}
+	if (cookie.domain) {
+		if (!domainValueRegExp.test(cookie.domain)) throw new TypeError(`option domain is invalid: ${cookie.domain}`);
+		str += "; Domain=" + cookie.domain;
+	}
+	if (cookie.path) {
+		if (!pathValueRegExp.test(cookie.path)) throw new TypeError(`option path is invalid: ${cookie.path}`);
+		str += "; Path=" + cookie.path;
+	}
+	if (cookie.expires) {
+		if (!Number.isFinite(cookie.expires.valueOf())) throw new TypeError(`option expires is invalid: ${cookie.expires}`);
+		str += "; Expires=" + cookie.expires.toUTCString();
+	}
+	if (cookie.httpOnly) str += "; HttpOnly";
+	if (cookie.secure) str += "; Secure";
+	if (cookie.partitioned) str += "; Partitioned";
+	if (cookie.priority) switch (typeof cookie.priority === "string" ? cookie.priority.toLowerCase() : void 0) {
+		case "low":
+			str += "; Priority=Low";
+			break;
+		case "medium":
+			str += "; Priority=Medium";
+			break;
+		case "high":
+			str += "; Priority=High";
+			break;
+		default: throw new TypeError(`option priority is invalid: ${cookie.priority}`);
+	}
+	if (cookie.sameSite) switch (typeof cookie.sameSite === "string" ? cookie.sameSite.toLowerCase() : cookie.sameSite) {
+		case true:
+		case "strict":
+			str += "; SameSite=Strict";
+			break;
+		case "lax":
+			str += "; SameSite=Lax";
+			break;
+		case "none":
+			str += "; SameSite=None";
+			break;
+		default: throw new TypeError(`option sameSite is invalid: ${cookie.sameSite}`);
+	}
+	return str;
+}
+/**
+* Deserialize a `Set-Cookie` header into an object.
+*
+* parseSetCookie('foo=bar; HttpOnly')
+*   => { name: 'foo', value: 'bar', httpOnly: true }
+*/
+function parseSetCookie(str, options) {
+	const dec = options?.decode || decode;
+	const len = str.length;
+	const endIdx = endIndex(str, 0, len);
+	let eqIdx = eqIndex(str, 0, len);
+	const setCookie = eqIdx < endIdx ? {
+		name: valueSlice(str, 0, eqIdx),
+		value: dec(valueSlice(str, eqIdx + 1, endIdx))
+	} : {
+		name: "",
+		value: dec(valueSlice(str, 0, endIdx))
+	};
+	let index = endIdx + 1;
+	while (index < len) {
+		const endIdx = endIndex(str, index, len);
+		if (eqIdx < index) eqIdx = eqIndex(str, index, len);
+		const attr = eqIdx < endIdx ? valueSlice(str, index, eqIdx) : valueSlice(str, index, endIdx);
+		const val = eqIdx < endIdx ? valueSlice(str, eqIdx + 1, endIdx) : void 0;
+		switch (attr.toLowerCase()) {
+			case "httponly":
+				setCookie.httpOnly = true;
+				break;
+			case "secure":
+				setCookie.secure = true;
+				break;
+			case "partitioned":
+				setCookie.partitioned = true;
+				break;
+			case "domain":
+				setCookie.domain = val;
+				break;
+			case "path":
+				setCookie.path = val;
+				break;
+			case "max-age":
+				if (val && maxAgeRegExp.test(val)) setCookie.maxAge = Number(val);
+				break;
+			case "expires":
+				if (!val) break;
+				const date = new Date(val);
+				if (Number.isFinite(date.valueOf())) setCookie.expires = date;
+				break;
+			case "priority":
+				if (!val) break;
+				const priority = val.toLowerCase();
+				if (priority === "low" || priority === "medium" || priority === "high") setCookie.priority = priority;
+				break;
+			case "samesite":
+				if (!val) break;
+				const sameSite = val.toLowerCase();
+				if (sameSite === "lax" || sameSite === "strict" || sameSite === "none") setCookie.sameSite = sameSite;
+		}
+		index = endIdx + 1;
+	}
+	return setCookie;
+}
+/**
+* Find the next `;` character, or return `len`.
+*/
+function endIndex(str, min, len) {
+	const index = str.indexOf(";", min);
+	return index === -1 ? len : index;
+}
+/**
+* Find the next `=` character, or return `len`.
+*/
+function eqIndex(str, min, len) {
+	const index = str.indexOf("=", min);
+	return index === -1 ? len : index;
+}
+/**
+* Slice out a value between startPod to max.
+*/
+function valueSlice(str, min, max) {
+	if (min === max) return "";
+	let start = min;
+	let end = max;
+	do {
+		const code = str.charCodeAt(start);
+		if (code !== 32 && code !== 9) break;
+	} while (++start < end);
+	while (end > start) {
+		const code = str.charCodeAt(end - 1);
+		if (code !== 32 && code !== 9) break;
+		end--;
+	}
+	return str.slice(start, end);
+}
+/**
+* URL-decode string value. Optimized to skip native call when no %.
+*/
+function decode(str) {
+	if (str.indexOf("%") === -1) return str;
+	try {
+		return decodeURIComponent(str);
+	} catch (e) {
+		return str;
+	}
+}
+/**
+* URL-encode string value. Optimized to skip native call for roundtrip-safe cookie-octet values.
+*/
+function defaultEncode(str) {
+	return cookieOctetRegExp.test(str) ? str : encodeURIComponent(str);
+}
 /**
 * Generates a unique key for a cookie based on its domain, path, and name in
 * the format: `<domain>/<path>?<name>`.
@@ -2703,8 +2971,7 @@ var headers;
 * @returns {Response}
 */
 function get_public_env(request) {
-	const env = rendered_env;
-	payload ??= devalue.uneval(env);
+	payload ??= uneval$1(rendered_env);
 	etag ??= `W/${Date.now()}`;
 	headers ??= new Headers({
 		"content-type": "application/javascript; charset=utf-8",
@@ -2820,7 +3087,7 @@ async function internal_respond(request, state) {
 		cookies,
 		fetch: null,
 		getClientAddress: state.getClientAddress || (() => {
-			client_address_unsupported({ adapter: "@sveltejs/adapter-static" });
+			client_address_unsupported({ adapter: "@sveltejs/adapter-cloudflare" });
 		}),
 		locals: {},
 		params: {},
