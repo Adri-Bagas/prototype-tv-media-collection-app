@@ -22,6 +22,7 @@
 <main class="main scroller" style:gap="16px">
 	<div class="top">
 		<SearchBar bind:value={q} placeholder="Search movies…" width={560} />
+		<a class="jump" data-nav href="/shows">TV Shows</a>
 	</div>
 
 	<div class="chips">
@@ -48,6 +49,18 @@
 		display: flex;
 		align-items: center;
 		gap: 24px;
+	}
+
+	.jump {
+		height: 47px;
+		display: inline-flex;
+		align-items: center;
+		padding: 0 24px;
+		border-radius: 22px;
+		border: 1.5px solid var(--brass);
+		color: var(--cream);
+		font-size: 20px;
+		white-space: nowrap;
 	}
 
 	.chips {

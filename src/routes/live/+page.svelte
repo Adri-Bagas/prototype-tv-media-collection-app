@@ -1,6 +1,8 @@
 <script lang="ts">
 	import { goto } from '$app/navigation';
+	import { app } from '#lib/stores/app.svelte';
 	import GuideBar from '#lib/components/GuideBar.svelte';
+	import { Info } from '@lucide/svelte';
 
 	let progress = $state(72);
 </script>
@@ -10,7 +12,13 @@
 
 	<div class="top">
 		<button class="num mono" data-nav onclick={() => goto('/live/channels')} aria-label="Channel list">04</button>
-		<span class="live"><span class="dot"></span>LIVE</span>
+		<div class="top-right">
+			<span class="live"><span class="dot"></span>LIVE</span>
+			<button class="info" data-nav onclick={() => (app.liveInfo = true)} aria-label="Live TV info">
+				<Info size={24} />
+				<span>Info</span>
+			</button>
+		</div>
 	</div>
 
 	<div class="info">
@@ -73,6 +81,12 @@
 		text-shadow: 0 2px 10px #00000099;
 	}
 
+	.top-right {
+		display: flex;
+		align-items: center;
+		gap: 12px;
+	}
+
 	.live {
 		display: flex;
 		align-items: center;
@@ -82,6 +96,19 @@
 		background: var(--danger);
 		font-size: 18px;
 		font-weight: 700;
+	}
+
+	.info {
+		display: flex;
+		align-items: center;
+		gap: 8px;
+		padding: 8px 16px;
+		border-radius: 16px;
+		background: #ffffff26;
+		border: 1.5px solid #ffffff80;
+		font-size: 18px;
+		font-weight: 700;
+		color: #fff;
 	}
 
 	.dot {

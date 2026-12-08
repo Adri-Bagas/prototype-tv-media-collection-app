@@ -6,6 +6,7 @@
 		{ k: 'Enter', d: 'Open, play, toggle or submit the focused item' },
 		{ k: 'Esc / Backspace', d: 'Go back one screen, or close an open panel' },
 		{ k: 'C', d: 'Open TV controls (volume, picture, sleep timer)' },
+		{ k: 'I', d: 'Live TV info: subtitles, audio track, aspect, sleep timer' },
 		{ k: 'T', d: 'Switch between the dark and light theme' },
 		{ k: 'M', d: 'Mute or unmute' },
 		{ k: '?', d: 'Show or hide this list' }

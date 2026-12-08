@@ -27,8 +27,18 @@ export interface Plugin {
 
 let toastSeq = 0;
 
+function savedTheme(): 'dark' | 'light' {
+	try {
+		const saved = localStorage.getItem('tv-theme');
+		if (saved === 'light' || saved === 'dark') return saved;
+	} catch {
+		/* storage may be unavailable */
+	}
+	return 'light';
+}
+
 class AppStore {
-	theme = $state<'dark' | 'light'>('light');
+	theme = $state<'dark' | 'light'>(savedTheme());
 	profileId = $state('bagas');
 	profiles = $state<Profile[]>([
 		{ id: 'bagas', name: 'Bagas', icon: 'user', kid: false },
@@ -69,6 +79,7 @@ class AppStore {
 	bluetooth = $state(true);
 
 	tvPanel = $state(false);
+	liveInfo = $state(false);
 	helpOpen = $state(false);
 	notifPopup = $state(true);
 	addProfileOpen = $state(false);

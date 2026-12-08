@@ -2,6 +2,7 @@
 	import { page } from '$app/state';
 	import { app } from '#lib/stores/app.svelte';
 	import Icon from '#lib/components/Icon.svelte';
+	import Tooltip from '#lib/components/Tooltip.svelte';
 
 	interface NavItem {
 		href: string;
@@ -24,13 +25,17 @@
 </script>
 
 <nav class="rail" aria-label="Global navigation">
-	<a class="avatar" href="/" data-nav aria-label={`Switch profile (${app.profile.name})`}>
-		<Icon name={app.profile.kid ? 'smile' : 'user'} size={30} />
-	</a>
-	{#each items as item (item.href)}
-		<a class="item" class:on={active(item.href)} href={item.href} data-nav aria-label={item.label} title={item.label}>
-			<Icon name={item.icon} size={28} />
+	<Tooltip label={`Switch profile · ${app.profile.name}`}>
+		<a class="avatar" href="/" data-nav aria-label={`Switch profile (${app.profile.name})`}>
+			<Icon name={app.profile.kid ? 'smile' : 'user'} size={30} />
 		</a>
+	</Tooltip>
+	{#each items as item (item.href)}
+		<Tooltip label={item.label}>
+			<a class="item" class:on={active(item.href)} href={item.href} data-nav aria-label={item.label}>
+				<Icon name={item.icon} size={28} />
+			</a>
+		</Tooltip>
 	{/each}
 </nav>
 

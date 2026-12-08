@@ -8,6 +8,7 @@
 	import Rail from '#lib/components/Rail.svelte';
 	import Toasts from '#lib/components/Toasts.svelte';
 	import TvPanel from '#lib/components/TvPanel.svelte';
+	import LiveInfoPanel from '#lib/components/LiveInfoPanel.svelte';
 	import HelpOverlay from '#lib/components/HelpOverlay.svelte';
 
 	let { children } = $props();
@@ -42,7 +43,7 @@
 
 	let hadModal = false;
 	$effect(() => {
-		const anyModal = app.tvPanel || app.helpOpen || app.addProfileOpen;
+		const anyModal = app.tvPanel || app.liveInfo || app.helpOpen || app.addProfileOpen;
 		if (anyModal) hadModal = true;
 		else if (!hadModal) return;
 		else hadModal = false;
@@ -56,13 +57,6 @@
 	}
 
 	onMount(() => {
-		try {
-			const saved = localStorage.getItem('tv-theme');
-			if (saved === 'light' || saved === 'dark') app.theme = saved;
-		} catch {
-			/* ignore */
-		}
-
 		const onKey = (e: KeyboardEvent) => {
 			const target = e.target as HTMLElement | null;
 			const inField =
@@ -80,6 +74,7 @@
 			if (e.key === 'Escape') {
 				if (app.addProfileOpen) app.addProfileOpen = false;
 				else if (app.tvPanel) app.tvPanel = false;
+				else if (app.liveInfo) app.liveInfo = false;
 				else back();
 				e.preventDefault();
 				return;
@@ -105,6 +100,8 @@
 				app.toast(`Theme: ${app.theme}`);
 			} else if (k === 'c') {
 				app.tvPanel = !app.tvPanel;
+			} else if (k === 'i' && path === '/live') {
+				app.liveInfo = !app.liveInfo;
 			} else if (k === 'm') {
 				app.muted = !app.muted;
 				app.toast(app.muted ? 'Sound muted' : 'Sound on');
@@ -128,6 +125,7 @@
 		{@render children()}
 		<Toasts />
 		<TvPanel />
+		<LiveInfoPanel />
 		<HelpOverlay />
 	</div>
 </div>
